@@ -10,7 +10,7 @@ def get_allowed_origins() -> list[str]:
     config = load_config()
 
     # Production origins
-    origins = ["https://chores.prateekpisat.com", "https://www.chores.prateekpisat.com"]
+    origins = ["https://chores.prateekpisat.fyi", "https://www.chores.prateekpisat.fyi"]
 
     # Add development origins
     if config.environment and config.environment.lower() in ["development", "local"]:
