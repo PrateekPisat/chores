@@ -76,13 +76,15 @@ export const taskStore = defineStore('task', {
         this.loading = false;
       }
     },
-    async updateTask(taskId: string, completed: boolean, dueDate: string) {
+    async updateTask(taskId: string, completed: boolean, dueDate: string, userId?: string) {
+      const ownerId = userId ?? this.tasks.find((task) => task.id === taskId)?.user.userId;
       this.loading = true;
       try {
         await api.put(
           `/task/${taskId}`,
           { completedAt: completed ? new Date() : null, dueDate: dueDate },
         );
+        if (ownerId) this.fetchTasks(ownerId);
       } catch (error) {
         console.error('Failed to update task:', error);
         this.errors = new Map([['updateTask', ['Failed to update task']]]);

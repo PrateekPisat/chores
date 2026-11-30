@@ -98,8 +98,7 @@ async function updateTask(completed: boolean, dueDate: string) {
     emit('update', props.task.id, completed, dueDate);
     emit('refresh');
   } else {
-    await tasksStore.updateTask(props.task.id, completed, dueDate);
-    emit('refresh');
+    await tasksStore.updateTask(props.task.id, completed, dueDate, props.task.user.userId);
   }
 }
 </script>
